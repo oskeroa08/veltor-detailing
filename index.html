@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTOR — студия детейлинга</title>
+<meta name="description" content="Демонстрационный сайт студии детейлинга VELTOR. Выбор услуг и расчёт стоимости ухода за автомобилем.">
+<meta name="theme-color" content="#070708">
+<link rel="preload" href="assets/type.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<header>
+<a class="logo" href="#top" aria-label="Veltor, в начало">VELTOR</a>
+<nav id="links"><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#about">О студии</a></nav>
+<button class="outline" data-book>Записаться <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M4 3H17V16"/></svg></button>
+<button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false">☰</button>
+</header>
+<main>
+<section class="hero">
+<div class="vehicle"><img id="car" fetchpriority="high" src="assets/hero.webp" alt="Чёрный Mercedes-AMG GT, вид со стороны заднего крыла"></div>
+<div class="intro">
+<div class="kicker">Студия детейлинга</div>
+<h1>Детейлинг<br>в деталях<span>.</span></h1>
+<a class="btn" href="#calc">Рассчитать стоимость <b><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M4 3H17V16"/></svg></b></a>
+</div>
+<div class="controls"><div><strong id="num">01</strong>　—　03</div><button aria-label="Предыдущий кадр" data-dir="-1">←</button><button aria-label="Следующий кадр" data-dir="1">→</button></div>
+</section>
+<section id="services" class="pad">
+<h2>Услуги<sup>04</sup></h2>
+<div class="split">
+<div id="items"></div>
+<div class="photo preview" role="img" aria-label="Полировка кузова"></div>
+</div>
+</section>
+<section class="pad" id="work">
+<div class="kicker">Проекты студии</div>
+<h2>Наши работы<span>.</span></h2>
+<div class="gallery">
+<figure><div class="photo p4"></div><figcaption>Mercedes-Benz G-Class <small>Полиуретановая плёнка</small></figcaption></figure>
+<figure><div class="photo p5"></div><figcaption>Porsche 911 <small>Полировка и керамика</small></figcaption></figure>
+</div>
+<div class="compare"><div class="kicker">Полировка кузова</div><h3>До и после</h3><div class="wipe"><i></i><span>До</span><span>После</span><input type="range" min="0" max="100" value="48" aria-label="Сравнить поверхность до и после полировки"></div></div>
+</section>
+<section class="pad" id="calc">
+<div><div class="kicker">Калькулятор</div><h2>Сколько <br>стоит уход<span>?</span></h2></div>
+<div class="box">
+<label for="size">Класс автомобиля</label>
+<select id="size"><option value="1">Купе / седан</option><option value="1.2">Кроссовер</option><option value="1.4">Внедорожник</option></select>
+<div id="checks"></div>
+<small>Ориентировочная стоимость</small>
+<output id="sum" aria-live="polite"></output>
+<button class="btn" data-book>Записаться <b><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M4 3H17V16"/></svg></b></button>
+</div>
+</section>
+<section class="pad" id="about">
+<div class="kicker">О студии</div>
+<h2>VELTOR<span>.</span></h2>
+<p>Начинаем с осмотра под направленным светом. Проверяем толщину лака, показываем проблемные места и подбираем уход под состояние автомобиля. Перед выдачей вместе оцениваем результат под теми же лампами.</p>
+<button class="outline" data-book>Обсудить уход <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M4 3H17V16"/></svg></button>
+</section>
+</main>
+<footer><span>VELTOR · Демо-проект для портфолио</span><a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="bookTitle">
+<button class="close" aria-label="Закрыть">×</button>
+<h3 id="bookTitle">Запись в студию</h3>
+<p id="summary"></p>
+<form>
+<label>Автомобиль<input maxlength="60" required placeholder="Например, Mercedes-AMG GT"></label>
+<label>Желаемая дата<input type="date" required></label>
+<p>Демо-режим. Данные не отправляются, время не бронируется.</p>
+<button class="btn">Посмотреть заявку <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M4 3H17V16"/></svg></button>
+</form>
+<div id="result" hidden><p></p><button class="outline">Закрыть</button></div>
+</dialog>
+</body></html>
