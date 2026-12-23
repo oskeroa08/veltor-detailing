@@ -48,16 +48,6 @@ function calculate(){
 $('#calc').onchange=calculate;
 calculate();
 $('.wipe input').oninput=e=>$('.wipe').style.setProperty('--pos',e.target.value+'%');
-const slides=[['hero','', 'Mercedes-AMG GT, заднее крыло'],['gt','side','Mercedes-AMG GT, общий вид'],['after','detail','Капот после полировки']];
-let current=0;
-all('[data-dir]').forEach(b=>b.onclick=()=>{
- current=(current+Number(b.dataset.dir)+slides.length)%slides.length;
- const [src,mode,alt]=slides[current];
- $('.vehicle').className='vehicle '+mode;
- $('#car').src='assets/'+src+'.webp';
- $('#car').alt=alt;
- $('#num').textContent='0'+(current+1);
-});
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 $('nav').onclick=()=>{if($('nav').classList.contains('open'))$('#menu').click()};
 const dialog=$('dialog'), form=$('form'), date=$('[type=date]');
